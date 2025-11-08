@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Carrito WhatsApp</title>
+<style>
+body { font-family: Arial, sans-serif; padding:20px; max-width:700px; margin:auto; }
+button{ padding:12px 18px; font-size:16px; cursor:pointer; }
+input, textarea{ width:100%; padding:10px; margin-top:8px; box-sizing:border-box; }
+.small { color:#666; font-size:14px; }
+</style>
+</head>
+<body>
+<h2>Confirmar pedido</h2>
+<div id="info"></div>
+
+<label>
+Productos (ej: 1xBlusa, 2xCalcetines):
+<textarea id="items" placeholder="Escribe lo que quieres" rows="4"></textarea>
+</label>
+<br/><br/>
+<label>
+Nombre (opcional):
+<input id="name" placeholder="Tu nombre (opcional)" />
+</label>
+<br/><br/>
+<button id="btn">Enviar por WhatsApp</button>
+<p class="small">Si abriste este link desde un live, agrégale <code>?code=TU_CODIGO</code> al final de la URL.</p>
+
+<script>
+// === CAMBIA AQUÍ el número del vendedor ===
+// Debe ser en formato internacional sin signos. Ejemplo Chile: 56998765432
+const vendedorTel = "56975296190";
+
+const params = new URLSearchParams(location.search);
+const code = params.get('code') || '';
+
+const info = document.getElementById('info');
+info.innerHTML = `<p><strong>Código:</strong> ${code || 'No enviado'}</p>`;
+
+document.getElementById('btn').addEventListener('click', () => {
+const items = document.getElementById('items').value.trim() || 'Pedido sin detallar';
+const name = document.getElementById('name').value.trim();
+const texto = `Nuevo pedido\nCódigo: ${code}\nNombre: ${name || '-' }\nItems: ${items}\nOrigen: Live/TikTok`;
+const wa = `https://wa.me/${vendedorTel}?text=${encodeURIComponent(texto)}`;
+window.open(wa, '_blank');
+});
+</script>
+</body>
+</html>
