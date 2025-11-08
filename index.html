@@ -33,19 +33,20 @@ Nombre (opcional):
 // Debe ser en formato internacional sin signos. Ejemplo Chile: 56998765432
 const vendedorTel = "56975296190";
 
+// Captura el código desde la URL
 const params = new URLSearchParams(location.search);
-const code = params.get('code') || '';
+const code = params.get('code') || 'No enviado';
 
+// Muestra el código en pantalla
 const info = document.getElementById('info');
-info.innerHTML = `<p><strong>Código:</strong> ${code || 'No enviado'}</p>`;
+info.innerHTML = `<p><strong>Código:</strong> ${code}</p>`;
 
+// Evento del botón
 document.getElementById('btn').addEventListener('click', () => {
-const items = document.getElementById('items').value.trim() || 'Pedido sin detallar';
+const items = document.getElementById('items').value.trim();
 const name = document.getElementById('name').value.trim();
-const texto = `Nuevo pedido\nCódigo: ${code}\nNombre: ${name || '-' }\nItems: ${items}\nOrigen: Live/TikTok`;
+const texto = `Nuevo pedido\nCódigo: ${code}\nNombre: ${name}\nÍtems: ${items}\nOrigen: Live/TikTok`;
 const wa = `https://wa.me/${vendedorTel}?text=${encodeURIComponent(texto)}`;
 window.open(wa, '_blank');
 });
 </script>
-</body>
-</html>
